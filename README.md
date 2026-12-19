@@ -2,9 +2,13 @@
 
 A 36 second, 1920 x 1080 motion graphics film drawn entirely with HTML canvas and JavaScript. It starts as halftone pop art and turns into dithered pixel art, with a smooth black ball as the character all the way through.
 
-It is a code recreation of an existing promo film, shared with permission. The logo, product name and the character's eyes are stand-ins, and the original soundtrack is not included.
+It is a code recreation of an existing promo film, shared with permission. The logo, product name and the character's eyes are stand-ins. The preview video plays with the original soundtrack. The code does not include that soundtrack.
 
-## Watch it
+[![Watch the film](media/poster.jpg)](https://github.com/keemfinity/retro-motion-film/blob/main/media/retro-motion-film.mp4)
+
+*Click the picture to watch the film with sound (36 seconds, reduced to 1280 x 720).*
+
+## Run it yourself
 
 Open `index.html` in Chrome. Press Play, drag the slider, or jump to a scene. Open `index.html?proof` for a second, 7 second film about baking bread, made with the same drawing code.
 
@@ -50,4 +54,4 @@ The film runs at 24 frames per second and each drawing is held for two frames, s
 
 ## Licence
 
-The code is under the MIT licence, see `LICENSE`. The letter outlines in `src/glyphs.js` were converted from the Inter typeface, which is under the SIL Open Font License, see `LICENSE-Inter-OFL.txt`.
+The code is under the MIT licence, see `LICENSE`. The letter outlines in `src/glyphs.js` were converted from the Inter typeface, which is under the SIL Open Font License, see `LICENSE-Inter-OFL.txt`. The original soundtrack in `media/retro-motion-film.mp4` belongs to its owner and is not covered by the MIT licence.
