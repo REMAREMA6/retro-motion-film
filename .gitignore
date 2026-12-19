@@ -1,0 +1,6 @@
+out/
+reference.mp4
+all/
+r/
+__pycache__/
+*.pyc
