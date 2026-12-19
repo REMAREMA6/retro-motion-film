@@ -2,11 +2,11 @@
 
 A 36 second, 1920 x 1080 motion graphics film drawn entirely with HTML canvas and JavaScript. It starts as halftone pop art and turns into dithered pixel art, with a smooth black ball as the character all the way through.
 
-It is a code recreation of an existing promo film, shared with permission. The logo, product name and the character's eyes are stand-ins. The preview video plays with the original soundtrack. The code does not include that soundtrack.
+It is a code recreation of an existing promo film, shared with permission. The logo, product name and the character's eyes are stand-ins. The video in `media/` carries the original soundtrack.
 
-[![Watch the film](media/poster.jpg)](https://github.com/keemfinity/retro-motion-film/blob/main/media/retro-motion-film.mp4)
+<img src="media/preview.webp" width="100%" alt="The whole film, playing without sound">
 
-*Click the picture to watch the film with sound (36 seconds, reduced to 1280 x 720).*
+*The preview plays without sound. [Download the version with sound](https://github.com/keemfinity/retro-motion-film/raw/main/media/retro-motion-film.mp4) (36 seconds, 1280 x 720, 9 MB).*
 
 ## Run it yourself
 
