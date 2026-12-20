@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Launchly ad</title>
+<style>body{margin:0;background:#15141a;color:#ddd;font:14px system-ui}canvas{width:100%;max-width:1600px;display:block;margin:auto}#b{display:flex;gap:12px;align-items:center;max-width:1600px;margin:10px auto;padding:0 12px}input{flex:1}button{font:inherit}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div id="b"><button id="p">Play</button><input id="s" type="range" min="0" max="1438" step="2" value="0"><span id="t">0</span></div>
+<script src="src/glyphs.js"></script><script src="src/content.js"></script><script src="src/kit.js"></script><script src="src/lettering.js"></script><script src="src/tracks.js"></script><script src="src/friends.js"></script><script src="src/hands.js"></script>
+<script src="src/ad_content.js"></script><script src="src/scenes/ad.js"></script><script src="src/scenes/story.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c'), G = cv.getContext('2d');
+function drawFrame(f) { _pass = 0; _ld = 0; f = Math.floor(f / AD.hold) * AD.hold; NOW.f = f; G.setTransform(1, 0, 0, 1, 0, 0); G.globalAlpha = 1; G.globalCompositeOperation = 'source-over'; G.filter = 'none'; G.fillStyle = '#000'; G.fillRect(0, 0, W, H); G.save(); STORY.draw(G, f); G.restore(); }
+const s = document.getElementById('s'), t = document.getElementById('t'), p = document.getElementById('p'); let on = false;
+const show = () => { drawFrame(+s.value); t.textContent = `frame ${s.value}  ${(s.value / 24).toFixed(2)} s`; }; s.oninput = show;
+p.onclick = () => { on = !on; p.textContent = on ? 'Pause' : 'Play'; if (on) (function go() { if (!on) return; s.value = +s.value >= +s.max ? 0 : +s.value + 2; show(); setTimeout(go, 83); })(); }; show();
+</script>

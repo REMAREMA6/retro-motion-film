@@ -1,0 +1,25 @@
+name: render-story
+on:
+  push: { branches: [launchly-ad] }
+  workflow_dispatch: {}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install numpy scipy playwright piper-tts && python -m playwright install --with-deps chromium
+      - name: Piper voices (Ryan high, Amy medium)
+        run: |
+          mkdir -p /tmp/voices && cd /tmp/voices
+          for m in vits-piper-en_US-ryan-high vits-piper-en_US-amy-medium; do curl -sL -o $m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$m.tar.bz2 && tar xjf $m.tar.bz2; done
+      - run: python audio/make_story_vo.py /tmp/voices
+      - run: python audio/make_story_audio.py
+      - run: python render_story.py --jobs 2
+      - run: |
+          ffmpeg -y -framerate 12 -pattern_type glob -i 'out/story/f*.png' -i out/story.wav -vf "scale=1280:720:flags=lanczos,fps=24" -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest someday.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: someday, path: someday.mp4 }
